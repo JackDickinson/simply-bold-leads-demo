@@ -5,17 +5,92 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Simply Bold · Leads Demo</title>
-    <style>* {
-  box-sizing: border-box;
-}
+    <style>/* Simply Bold site: forest #10251e, near-black green #071411,
+   cream #f4eee3 and gold #d6b478. Light uses the same forest against white. */
 :root {
-  --ink: #211a32;
-  --mut: #665e74;
-  --line: #e6e0ee;
-  --acc: #5934cb;
-  --pale: #f0eafe;
-  --bg: #f7f5fa;
+  color-scheme: light;
+  --brand-green: #10251e;
+  --brand-night: #071411;
+  --brand-cream: #f4eee3;
+  --brand-gold: #d6b478;
+  --ink: var(--brand-green);
+  --mut: #40564a;
+  --soft: #f8fbf9;
+  --surface: #fff;
+  --line: #d5e2d9;
+  --edge: #9eb4a6;
+  --strong-edge: #678575;
+  --acc: var(--brand-green);
+  --on-accent: #fff;
+  --pale: #e9f2ec;
+  --selected: #dcebe1;
+  --bg: #f3f8f4;
+  --ring: #266149;
+  --top-bg: #fff;
+  --top-ink: var(--brand-green);
+  --top-muted: #40564a;
+  --top-hover: #e9f2ec;
+  --mark-bg: var(--brand-green);
+  --mark-ink: #fff;
+  --neutral-bg: #e6eee8;
+  --warn-bg: #fff0d5;
+  --warn-ink: #714409;
+  --warn-edge: #caa768;
+  --ready-bg: #daeee2;
+  --ready-ink: #215b3d;
+  --error-bg: #ffebe7;
+  --error-ink: #822733;
+  --error-edge: #cc7a84;
+  --toast-bg: var(--brand-green);
+  --toast-ink: #fff;
+  --shadow: 0 2px 6px #0714110d;
+  --float-shadow: #07141121;
+  --modal-shadow: #07141145;
+  --scrim: #07141180;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: var(--brand-cream);
+  --mut: #c3cdbf;
+  --soft: #10241d;
+  --surface: #12241d;
+  --line: #35473d;
+  --edge: #53695a;
+  --strong-edge: #829586;
+  --acc: var(--brand-gold);
+  --on-accent: var(--brand-night);
+  --pale: #24382c;
+  --selected: #2a3d30;
+  --bg: #081411;
+  --ring: #ecd5ab;
+  --top-bg: var(--brand-night);
+  --top-ink: var(--brand-cream);
+  --top-muted: #c3cdbf;
+  --top-hover: #24382c;
+  --mark-bg: var(--brand-gold);
+  --mark-ink: var(--brand-night);
+  --neutral-bg: #24382c;
+  --warn-bg: #3a2d19;
+  --warn-ink: #f1d6a3;
+  --warn-edge: #8e713d;
+  --ready-bg: #1c3c2a;
+  --ready-ink: #b8e3c6;
+  --error-bg: #48252b;
+  --error-ink: #ffd4d8;
+  --error-edge: #a96a72;
+  --toast-bg: var(--brand-gold);
+  --toast-ink: var(--brand-night);
+  --shadow: 0 2px 6px #0003;
+  --float-shadow: #0006;
+  --modal-shadow: #0008;
+  --scrim: #0009;
+}
+
+* {
+  box-sizing: border-box;
 }
 body {
   margin: 0;
@@ -39,7 +114,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #875dfe;
+  outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
 h1,
@@ -53,8 +128,8 @@ button {
 }
 .top {
   height: 68px;
-  background: #211735;
-  color: #fff;
+  background: var(--top-bg);
+  color: var(--top-ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -68,8 +143,8 @@ button {
   font-weight: 750;
 }
 .mark {
-  background: #ded2ff;
-  color: #322063;
+  background: var(--mark-bg);
+  color: var(--mark-ink);
   border-radius: 9px;
   padding: 6px 9px;
   font-size: 14px;
@@ -79,14 +154,14 @@ button {
   opacity: 0.35;
 }
 .top .light {
-  color: #ded2ee;
+  color: var(--top-muted);
   font-weight: 500;
 }
 .demo {
-  border: 1px solid #675879;
+  border: 1px solid var(--edge);
   border-radius: 20px;
   padding: 5px 11px;
-  color: #efe7f8;
+  color: var(--top-muted);
   font-size: 12px;
   white-space: nowrap;
 }
@@ -98,7 +173,7 @@ button {
   margin: auto;
 }
 .queue {
-  background: white;
+  background: var(--surface);
   border-right: 1px solid var(--line);
   padding: 26px 18px;
 }
@@ -113,7 +188,7 @@ button {
 .search {
   width: 100%;
   min-height: 44px;
-  background: #faf9fc;
+  background: var(--soft);
   border: 1px solid var(--line);
   border-radius: 9px;
   padding: 9px 12px;
@@ -129,7 +204,7 @@ button {
   min-height: 39px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: white;
+  background: var(--surface);
   padding: 5px 8px;
   font-size: 14px;
   min-width: 0;
@@ -139,7 +214,7 @@ button {
   gap: 7px;
 }
 .lead {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   padding: 12px;
   text-align: left;
@@ -148,12 +223,12 @@ button {
   min-height: 74px;
 }
 .lead.active {
-  background: #f3efff;
-  border-color: #b5a0f5;
+  background: var(--selected);
+  border-color: var(--strong-edge);
   box-shadow: inset 3px 0 var(--acc);
 }
 .lead:hover {
-  border-color: #b5a0f5;
+  border-color: var(--strong-edge);
 }
 .row,
 .spread {
@@ -178,20 +253,20 @@ button {
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
-  background: #eeeaf2;
-  color: #51495f;
+  background: var(--neutral-bg);
+  color: var(--mut);
 }
 .tag.follow {
-  background: #fff0cb;
-  color: #745313;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
 }
 .tag.ready {
-  background: #e7f5ed;
-  color: #205d3f;
+  background: var(--ready-bg);
+  color: var(--ready-ink);
 }
 .tag.new {
-  background: #efe9ff;
-  color: #5534ac;
+  background: var(--pale);
+  color: var(--acc);
 }
 .work {
   padding: 26px 32px 42px;
@@ -231,8 +306,8 @@ button {
   flex-wrap: wrap;
 }
 .btn {
-  background: white;
-  border: 1px solid #d8cfe7;
+  background: var(--surface);
+  border: 1px solid var(--edge);
   padding: 9px 13px;
   min-height: 44px;
   border-radius: 9px;
@@ -245,7 +320,7 @@ button {
 .btn.primary {
   background: var(--acc);
   border-color: var(--acc);
-  color: white;
+  color: var(--on-accent);
 }
 .btn.text {
   background: none;
@@ -266,7 +341,7 @@ button {
   gap: 14px;
 }
 .card {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 13px;
   padding: 17px;
@@ -278,7 +353,7 @@ button {
   margin-bottom: 8px;
 }
 .card p {
-  color: #524b61;
+  color: var(--mut);
 }
 .signal {
   background: var(--pale);
@@ -288,7 +363,7 @@ button {
   font-size: 14px;
 }
 .signal b {
-  color: #4b2ba0;
+  color: var(--acc);
 }
 .person,
 .entry {
@@ -310,7 +385,7 @@ button {
   display: grid;
   place-items: center;
   background: var(--pale);
-  color: #472995;
+  color: var(--acc);
   font-size: 12px;
   font-weight: 800;
 }
@@ -322,7 +397,7 @@ button {
   font-size: 14px;
 }
 .pending {
-  background: #faf8fd;
+  background: var(--soft);
   border: 1px solid var(--line);
   border-radius: 9px;
   padding: 10px;
@@ -363,22 +438,23 @@ button {
 .statusselect {
   min-height: 44px;
   padding: 7px;
-  border: 1px solid #d8cfe7;
-  background: white;
+  border: 1px solid var(--edge);
+  background: var(--surface);
   border-radius: 8px;
   font-weight: 650;
   max-width: 100%;
 }
 .dialog {
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 15px;
   width: min(470px, calc(100vw - 28px));
   color: var(--ink);
   padding: 21px;
-  box-shadow: 0 15px 70px #26183f34;
+  box-shadow: 0 15px 70px var(--modal-shadow);
 }
 .dialog::backdrop {
-  background: #1c142e80;
+  background: var(--scrim);
 }
 .dialog h2 {
   font-size: 23px;
@@ -393,11 +469,11 @@ button {
 .dialog select,
 .dialog textarea {
   width: 100%;
-  border: 1px solid #d8cfe7;
+  border: 1px solid var(--edge);
   border-radius: 8px;
   min-height: 44px;
   padding: 8px;
-  background: white;
+  background: var(--surface);
 }
 .dialog textarea {
   height: 94px;
@@ -409,8 +485,8 @@ button {
   position: fixed;
   right: 20px;
   bottom: 20px;
-  background: #251a36;
-  color: white;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
   padding: 9px 15px;
   border-radius: 9px;
   z-index: 5;
@@ -421,7 +497,7 @@ button {
   font-size: 12px;
 }
 .due {
-  color: #6e490a;
+  color: var(--warn-ink);
   font-weight: 750;
 }
 .mobile-label {
@@ -516,7 +592,7 @@ button {
     bottom: 0;
     left: 0;
     right: 0;
-    background: white;
+    background: var(--surface);
     border-top: 1px solid var(--line);
     padding: 9px 15px max(9px, env(safe-area-inset-bottom));
     gap: 9px;
@@ -545,11 +621,6 @@ button {
   }
 }
 /* Second pass: responsive rhythm and transitions. */
-:root {
-  --soft: #fbf9fe;
-  --ring: #7850ee;
-  --shadow: 0 2px 6px #281b3608;
-}
 html {
   overflow-x: clip;
   scrollbar-gutter: stable;
@@ -614,7 +685,7 @@ select {
   appearance: none;
   min-height: 44px;
   padding: 8px 28px 8px 10px;
-  background: white
+  background: var(--surface)
     url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23534a66' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     right 9px center/14px 14px no-repeat;
 }
@@ -640,11 +711,11 @@ select {
 .lead:hover,
 .person-toggle:hover,
 .statusselect:hover {
-  background: #f8f4ff;
+  background: var(--soft);
 }
 .lead.active,
 .lead.active:hover {
-  background: #f0ebff;
+  background: var(--pale);
 }
 .work {
   padding: 25px clamp(18px, 2.5vw, 36px) 35px;
@@ -691,7 +762,7 @@ select {
 .statusselect {
   flex: none;
   padding: 8px 12px;
-  color: #4d318f;
+  color: var(--acc);
 }
 .dialog {
   max-height: calc(100dvh - 28px);
@@ -848,7 +919,7 @@ body:has(.dialog[open]) {
   .bottom {
     padding: 8px max(14px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))
       max(14px, env(safe-area-inset-left));
-    box-shadow: 0 -4px 20px #271c4311;
+    box-shadow: 0 -4px 20px var(--float-shadow);
   }
   .bottom .btn {
     min-width: 0;
@@ -902,9 +973,6 @@ body:has(.dialog[open]) {
     scroll-behavior: auto !important;
   }
 }
-:root {
-  --surface: #fff;
-}
 .top {
   position: sticky;
   top: 0;
@@ -920,7 +988,7 @@ body:has(.dialog[open]) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #e2d6ef;
+  color: var(--top-muted);
   border: 0;
   background: none;
   border-radius: 9px;
@@ -930,8 +998,8 @@ body:has(.dialog[open]) {
 }
 .nav button:hover,
 .nav button[aria-current='page'] {
-  background: #ffffff18;
-  color: #fff;
+  background: var(--top-hover);
+  color: var(--top-ink);
 }
 .ico {
   width: 19px;
@@ -994,7 +1062,7 @@ body:has(.dialog[open]) {
 }
 .roottools select,
 .roottools input {
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -1014,7 +1082,7 @@ body:has(.dialog[open]) {
 }
 .segment {
   border: 1px solid var(--line);
-  background: white;
+  background: var(--surface);
   border-radius: 10px;
   padding: 8px;
   min-height: 44px;
@@ -1023,8 +1091,8 @@ body:has(.dialog[open]) {
 }
 .segment[aria-pressed='true'] {
   background: var(--pale);
-  color: #4b299f;
-  border-color: #b9a6ef;
+  color: var(--acc);
+  border-color: var(--strong-edge);
 }
 .agenda-group {
   margin-bottom: 15px;
@@ -1035,7 +1103,7 @@ body:has(.dialog[open]) {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #50465f;
+  color: var(--mut);
 }
 .agenda-group h2 span {
   font-weight: 500;
@@ -1044,7 +1112,7 @@ body:has(.dialog[open]) {
 }
 .agenda,
 .feed {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 13px;
   overflow: hidden;
@@ -1072,7 +1140,7 @@ body:has(.dialog[open]) {
 }
 .record:hover,
 .feed-row:hover {
-  background: #faf7ff;
+  background: var(--soft);
 }
 .record strong,
 .feed-row strong {
@@ -1100,7 +1168,7 @@ body:has(.dialog[open]) {
   place-items: center;
 }
 .check .tick {
-  border: 1.5px solid #a497b5;
+  border: 1.5px solid var(--strong-edge);
   border-radius: 6px;
   width: 19px;
   height: 19px;
@@ -1110,7 +1178,7 @@ body:has(.dialog[open]) {
 }
 .check[aria-pressed='true'] .tick {
   background: var(--acc);
-  color: white;
+  color: var(--on-accent);
   border-color: var(--acc);
 }
 .trail {
@@ -1137,8 +1205,8 @@ body:has(.dialog[open]) {
   gap: 8px;
 }
 .warning {
-  background: #fff1db;
-  color: #754308;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
 }
 .next-action button,
 .quiet {
@@ -1153,10 +1221,10 @@ body:has(.dialog[open]) {
 .jump {
   scroll-margin-top: 82px;
   scroll-margin-bottom: 85px;
-  outline: 2px solid #9775f1;
+  outline: 2px solid var(--ring);
   outline-offset: 3px;
   border-radius: 7px;
-  background: #f8f3ff;
+  background: var(--pale);
 }
 .task.item {
   align-items: center;
@@ -1190,8 +1258,8 @@ body:has(.dialog[open]) {
   margin-top: 8px;
 }
 .visible-empty {
-  background: white;
-  border: 1px dashed #d8cfe7;
+  background: var(--surface);
+  border: 1px dashed var(--edge);
   border-radius: 12px;
   padding: 20px;
   color: var(--mut);
@@ -1212,14 +1280,14 @@ body:has(.dialog[open]) {
     bottom: 0;
     left: 0;
     right: 0;
-    background: #fff;
+    background: var(--surface);
     color: var(--ink);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
     padding: 4px 12px calc(4px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
-    box-shadow: 0 -4px 20px #271c4311;
+    box-shadow: 0 -4px 20px var(--float-shadow);
   }
   .nav button {
     flex-direction: column;
@@ -1232,7 +1300,7 @@ body:has(.dialog[open]) {
   .nav button:hover,
   .nav button[aria-current='page'] {
     background: var(--pale);
-    color: #4b299f;
+    color: var(--acc);
   }
   body:has(.detail):not(:has(#layout[hidden])) .nav {
     display: none;
@@ -1319,11 +1387,12 @@ button:disabled {
   font-weight: 650;
 }
 .top .demo[data-state='error'] {
-  background: #892e49;
-  border-color: #ff9eaa;
+  color: var(--error-ink);
+  background: var(--error-bg);
+  border-color: var(--error-edge);
 }
 .top .demo[data-state='busy'] {
-  background: #40316b;
+  background: var(--pale);
 }
 .search {
   margin-top: 10px;
@@ -1351,9 +1420,9 @@ button:disabled {
   white-space: pre-wrap;
 }
 #syncnotice {
-  border-bottom: 1px solid #e6d4a6;
-  background: #fff5dd;
-  color: #654217;
+  border-bottom: 1px solid var(--warn-edge);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
   padding: 6px 14px;
 }
 .detail-meta {
@@ -1447,7 +1516,7 @@ button:disabled {
   margin: 2px 0 9px;
 }
 .guide-section {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -1481,6 +1550,49 @@ button:disabled {
   min-height: 44px;
   padding-inline: 8px;
 }
+
+.top {
+  border-bottom: 1px solid var(--line);
+}
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--top-ink);
+  background: var(--top-bg);
+}
+.theme-toggle:hover {
+  background: var(--top-hover);
+}
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 350px) {
+  .top {
+    gap: 6px;
+    padding-inline: 9px;
+  }
+  .top-controls {
+    gap: 3px;
+  }
+  .top-controls .demo {
+    padding-inline: 6px;
+  }
+}
+
+a {
+  color: var(--acc);
+}
 </style>
   </head>
   <body>
@@ -1490,7 +1602,12 @@ button:disabled {
         ><span class="light">Sales workspace</span>
       </div>
       <nav class="nav" id="nav" aria-label="Workspace"></nav>
-      <span class="demo" id="sync" role="status" data-state="busy">Connecting…</span>
+      <div class="top-controls">
+        <span class="demo" id="sync" role="status" data-state="busy">Connecting…</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
     </header>
     <div id="syncnotice" role="alert" hidden></div>
     <div class="layout" id="layout">
@@ -1553,7 +1670,7 @@ button:disabled {
   };
 })();
 </script>
-<script>(()=>{var i=e=>document.querySelector(e),p=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),Pe={leads:'<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/>',tasks:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/>',activity:'<path d="M4 12a8 8 0 1 1 2 5m-2-9v4h4m4-4v5l3 2"/>',guide:'<circle cx="12" cy="12" r="8"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5m0 3h.01"/>',back:'<path d="m14 6-6 6 6 6"/>',next:'<path d="m9 6 6 6-6 6"/>',more:'<path d="M5 12h.01m7 0h.01m7 0h.01" stroke-width="4"/>'},q=e=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${Pe[e]}</svg>`,E=(e,t)=>e.map(a=>`<option${a===t?" selected":""}>${p(a)}</option>`).join(""),de=e=>`<span class="tag ${{New:"new",Ready:"ready","Follow-up needed":"follow"}[e]||""}">${e==="Follow-up needed"?"Follow-up":p(e)}</span>`,H=e=>`<p class="visible-empty">${p(e)}</p>`;function Q(e,t){return`<button class="check" aria-label="${e.done?"Reopen":"Complete"} ${p(e.text)}" aria-pressed="${e.done}" data-act="check" data-c="${t}" data-id="${e.id}"><span aria-hidden="true" class="tick">${e.done?"\u2713":""}</span></button>`}function le(e){let t=document.getElementById(e);t?.scrollIntoView({block:"nearest"}),t?.focus({preventScroll:!0})}var F=(e,t,a="",o="")=>`<label for="${e}">${t}</label><input id="${e}" value="${p(a)}" ${o}>`,X=(e,t,a="",o="")=>`<label for="${e}">${t}</label><textarea id="${e}" ${o}>${p(a)}</textarea>`,ce=(e,t,a,o)=>`<label for="${e}">${t}</label><select id="${e}">${E(a,o)}</select>`,N=()=>i("#dialog"),we;function B(e){let t=i("#toast");t.textContent=e,t.hidden=!1,clearTimeout(we),we=setTimeout(()=>t.hidden=!0,2800)}var r={data:[],events:[],revision:0,saving:!1,loaded:!1,demoMode:!1,selectedActor:"Jack"},$=(e,t,a,o,s=r.selectedActor)=>r.events.unshift({kind:e,c:t,target:a,summary:o,author:s,ts:new Date().toISOString()}),me,ke;function $e(e){({render:me,refresh:ke}=e),document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&ee()})}var pe={data:[],events:[]},G=(e,t="ok")=>{let a=i("#sync");a.textContent=e,a.dataset.state=t},J=(e="")=>{let t=i("#syncnotice");t.textContent=e,t.hidden=!e};async function ee(){if(!(r.saving||N().open))try{let e=await fetch("/api/workspace",{cache:"no-store"});if(!e.ok)throw Error("Unable to load saved leads.");let t=await e.json(),a=!r.loaded||r.revision!==t.revision;a&&(r.revision=t.revision,r.data=t.state.data,r.events=t.state.events,pe=structuredClone(t.state)),r.selectedActor=t.user?.name||"Jack",r.demoMode=t.user?.demo===!0,r.loaded=!0,J(),G(r.demoMode?"Dummy data only":"Private workspace"),a&&me()}catch{G("Sync unavailable","error"),J("Could not load the workspace. Reload this page to try again.")}}async function O(e){if(r.saving||!r.loaded)return;r.saving=!0,J(),G("Saving\u2026","busy"),ke();let t={data:r.data,events:r.events};try{let a=await fetch("/api/workspace",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:r.revision,state:t})}),o=await a.json();if(!a.ok){let s=Error(o.error||"Unable to save.");throw s.status=a.status,s}r.revision=o.revision,pe=structuredClone(t),G("Saved"),B(e)}catch(a){let o=structuredClone(pe);r.data=o.data,r.events=o.events,me(),G("Not saved","error"),J(a.message+" Your last edit was not confirmed."),a.status===409&&(r.saving=!1,await ee(),J(a.message))}finally{r.saving=!1}}var Ie=[{id:"leads",title:"Find and qualify a lead",body:`<ol>
+<script>(()=>{var we="simply-bold-leads-theme",Re={dark:'<path d="M20 15a8.5 8.5 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>'};function We(e,t){return e==="dark"||e==="light"?e:t?"dark":"light"}function ke(){let e=document.querySelector("#theme-toggle"),t=document.querySelector('meta[name="theme-color"]'),a=matchMedia("(prefers-color-scheme: dark)"),o;try{o=localStorage.getItem(we)}catch{}let s=()=>{let n=We(o,a.matches),d=n==="dark"?"light":"dark";document.documentElement.dataset.theme=n,t.content=n==="dark"?"#071411":"#ffffff",e.setAttribute("aria-label",`Switch to ${d} mode`),e.title=`Switch to ${d} mode`,e.innerHTML=`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${Re[d]}</svg>`};e.addEventListener("click",()=>{o=document.documentElement.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem(we,o)}catch{}s()}),a.addEventListener("change",s),s()}var i=e=>document.querySelector(e),p=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),Ue={leads:'<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/>',tasks:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/>',activity:'<path d="M4 12a8 8 0 1 1 2 5m-2-9v4h4m4-4v5l3 2"/>',guide:'<circle cx="12" cy="12" r="8"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5m0 3h.01"/>',back:'<path d="m14 6-6 6 6 6"/>',next:'<path d="m9 6 6 6-6 6"/>',more:'<path d="M5 12h.01m7 0h.01m7 0h.01" stroke-width="4"/>'},q=e=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${Ue[e]}</svg>`,E=(e,t)=>e.map(a=>`<option${a===t?" selected":""}>${p(a)}</option>`).join(""),de=e=>`<span class="tag ${{New:"new",Ready:"ready","Follow-up needed":"follow"}[e]||""}">${e==="Follow-up needed"?"Follow-up":p(e)}</span>`,H=e=>`<p class="visible-empty">${p(e)}</p>`;function Q(e,t){return`<button class="check" aria-label="${e.done?"Reopen":"Complete"} ${p(e.text)}" aria-pressed="${e.done}" data-act="check" data-c="${t}" data-id="${e.id}"><span aria-hidden="true" class="tick">${e.done?"\u2713":""}</span></button>`}function le(e){let t=document.getElementById(e);t?.scrollIntoView({block:"nearest"}),t?.focus({preventScroll:!0})}var F=(e,t,a="",o="")=>`<label for="${e}">${t}</label><input id="${e}" value="${p(a)}" ${o}>`,X=(e,t,a="",o="")=>`<label for="${e}">${t}</label><textarea id="${e}" ${o}>${p(a)}</textarea>`,ce=(e,t,a,o)=>`<label for="${e}">${t}</label><select id="${e}">${E(a,o)}</select>`,N=()=>i("#dialog"),$e;function B(e){let t=i("#toast");t.textContent=e,t.hidden=!1,clearTimeout($e),$e=setTimeout(()=>t.hidden=!0,2800)}var r={data:[],events:[],revision:0,saving:!1,loaded:!1,demoMode:!1,selectedActor:"Jack"},$=(e,t,a,o,s=r.selectedActor)=>r.events.unshift({kind:e,c:t,target:a,summary:o,author:s,ts:new Date().toISOString()}),me,xe;function Te(e){({render:me,refresh:xe}=e),document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&ee()})}var pe={data:[],events:[]},G=(e,t="ok")=>{let a=i("#sync");a.textContent=e,a.dataset.state=t},J=(e="")=>{let t=i("#syncnotice");t.textContent=e,t.hidden=!e};async function ee(){if(!(r.saving||N().open))try{let e=await fetch("/api/workspace",{cache:"no-store"});if(!e.ok)throw Error("Unable to load saved leads.");let t=await e.json(),a=!r.loaded||r.revision!==t.revision;a&&(r.revision=t.revision,r.data=t.state.data,r.events=t.state.events,pe=structuredClone(t.state)),r.selectedActor=t.user?.name||"Jack",r.demoMode=t.user?.demo===!0,r.loaded=!0,J(),G(r.demoMode?"Dummy data only":"Private workspace"),a&&me()}catch{G("Sync unavailable","error"),J("Could not load the workspace. Reload this page to try again.")}}async function O(e){if(r.saving||!r.loaded)return;r.saving=!0,J(),G("Saving\u2026","busy"),xe();let t={data:r.data,events:r.events};try{let a=await fetch("/api/workspace",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:r.revision,state:t})}),o=await a.json();if(!a.ok){let s=Error(o.error||"Unable to save.");throw s.status=a.status,s}r.revision=o.revision,pe=structuredClone(t),G("Saved"),B(e)}catch(a){let o=structuredClone(pe);r.data=o.data,r.events=o.events,me(),G("Not saved","error"),J(a.message+" Your last edit was not confirmed."),a.status===409&&(r.saving=!1,await ee(),J(a.message))}finally{r.saving=!1}}var Ve=[{id:"leads",title:"Find and qualify a lead",body:`<ol>
       <li>Open <strong>Leads</strong>. Search by company or domain, or narrow the list with the stage and lead-type filters.</li>
       <li>Open a company. Read <strong>Company summary</strong> and <strong>Why reach out?</strong> before deciding what to say.</li>
       <li><strong>Edit lead</strong> to change its type or stage. A Shopify brand is a potential client; an agency partner is a potential referral or overflow-development partner.</li>
@@ -1567,7 +1684,7 @@ button:disabled {
     <p>Tap the task title to jump to it on the company record. The check button completes or reopens it. Use the three dots to edit the task wording, due date or owner, either here or on the company record.</p>`},{id:"activity",title:"See what changed and get back",body:`<p>Open <strong>Activity</strong> to see what happened, who did it and when. Filter by action or teammate. Tap an entry to go straight to the note, task or contact it refers to. Note and task edits appear here too.</p>
     <p>Use the dashboard\u2019s <strong>Back to\u2026</strong> button to return to the view you came from, with its filters and scroll position. You don\u2019t need to rebuild your lead search.</p>`},{id:"imports",title:"Add or import companies",body:`<p>Use <strong>+ Add lead</strong> for one company. Add the name, website, type and enough context to tell the next person why it\u2019s in the queue.</p>
     <p>For a list, use <strong>Import CSV</strong>, upload a file or paste the text, then tap <strong>Preview import</strong>. Check the summary before confirming. The import expects a Company or Domain column, can group contacts under their company, and skips existing companies rather than overwriting them.</p>`},{id:"safety",title:"Do not contact, saving and the demo",body:`<p>If someone asks not to be contacted, choose <strong>Do not contact</strong> under <strong>Log outcome</strong> or tick it in <strong>Edit lead</strong>. The company\u2019s contact links are hidden. Don\u2019t use another tool to contact them.</p>
-    <p>Check the save status before leaving a record. If an edit wasn\u2019t confirmed, read the warning and verify the record before retrying. In the public demo, edits stay in this browser and don\u2019t sync. Only enter fictional data there.</p>`}],ue=new Set;function xe(){let e=i("#root"),t=r.demoMode?r.data.findIndex(a=>a.domain==="alder.example.com"):-1;e.innerHTML=`<header class="roothead">
+    <p>Check the save status before leaving a record. If an edit wasn\u2019t confirmed, read the warning and verify the record before retrying. In the public demo, edits stay in this browser and don\u2019t sync. Only enter fictional data there.</p>`}],ue=new Set;function Ce(){let e=i("#root"),t=r.demoMode?r.data.findIndex(a=>a.domain==="alder.example.com"):-1;e.innerHTML=`<header class="roothead">
     <span class="upper">Sales workspace</span>
     <h1>Guide</h1>
     <p class="sub">How to work a lead, record what happened and never lose the next step.</p>
@@ -1592,32 +1709,32 @@ button:disabled {
     </section>`:""}
     <section class="guide-reference" aria-labelledby="guide-reference">
       <h2 id="guide-reference">How everything works</h2>
-      ${Ie.map(({id:a,title:o,body:s})=>`<details class="guide-section" data-guide-section="${a}" ${ue.has(a)?"open":""}>
+      ${Ve.map(({id:a,title:o,body:s})=>`<details class="guide-section" data-guide-section="${a}" ${ue.has(a)?"open":""}>
         <summary>${o}</summary>
         <div class="guide-copy">${s}</div>
       </details>`).join("")}
     </section>
-  </div>`;for(let a of e.querySelectorAll("[data-guide-section]"))a.addEventListener("toggle",()=>{let o=a.dataset.guideSection;a.open?ue.add(o):ue.delete(o)})}var Z=["New","Ready","Contacted","Follow-up needed","Closed"],Y=["Shopify brand","Agency partner"],P=["Lewis","Jack"],he={leads:"Leads",tasks:"Tasks",activity:"Activity",guide:"Guide"},Re=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"Europe/London"}),ge=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/London"}),te=(e=new Date)=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(e),W=e=>{let t=new Date(te()+"T12:00:00Z");return t.setUTCDate(t.getUTCDate()+e),t.toISOString().slice(0,10)},S=e=>e?Re.format(new Date(e+"T12:00:00Z")):"No due date",Te=(e,t,a,o="Lewis",s=!1)=>({id:e,text:t,date:a,owner:o,done:s}),ae=(e,t,a,o,s,n,d)=>({name:e,domain:t,type:a,stage:o,summary:s,signal:n,source:d,meta:"",people:[],notes:[],tasks:[],blocked:!1,last:null}),Ce=e=>`${S(te(new Date(e)))} \xB7 ${ge.format(new Date(e))}`,j=e=>e.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email)?e.email:"",oe=e=>{let t,a=String(e||"").trim();if(!a)return"";try{t=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(a)?a:"https://"+a)}catch{return null}return!["https:","http:"].includes(t.protocol)||t.username||t.password||t.port||!/^([a-z0-9-]+\.)+[a-z]{2,63}$/i.test(t.hostname)?null:t.hostname.toLowerCase().replace(/^www\./,"")},We=0,fe=()=>crypto.randomUUID?.()||Date.now().toString(36)+"-"+ ++We;var l={route:{tab:"leads",company:null},targetMark:"",expanded:-1},y={leads:{q:"",stage:"All stages",type:"All types",selected:0,shown:60},tasks:{scope:"Today",owner:"Everyone",date:""},activity:{kind:"All actions",who:"Everyone"}},Le={leads:"Lead queue",tasks:"Tasks",activity:"Activity",guide:"Guide"},ye={},ne;function Se(e){ne=e,location.hash==="#guide"&&(l.route={tab:"guide",company:null}),"scrollRestoration"in history&&(history.scrollRestoration="manual"),history.replaceState({sb:!0,route:l.route,position:null},""),addEventListener("popstate",t=>{t.state?.sb&&(N().open&&N().close(),l.route=t.state.route,ne(t.state.position,!0))})}function Ae(e,t=""){let a=l.route.tab;a==="leads"&&(y.leads.selected=e),l.route.company!==null&&a==="leads"?(l.route={...l.route,company:e,target:t},history.replaceState({sb:!0,route:l.route,position:null},""),ne(null,!0)):ve({tab:a,company:e,from:a,target:t})}var se=()=>({y:window.scrollY,q:i("#queue").scrollTop,focus:document.activeElement?.dataset?.focus||""});function Ee(){i("#nav").innerHTML=Object.keys(he).map(e=>`<button data-act="tab" data-tab="${e}" ${e===l.route.tab?'aria-current="page"':""}>${q(e)}${he[e]}</button>`).join("")}function Ue(){let e=se();l.route.company===null&&(ye[l.route.tab]=e),history.replaceState({sb:!0,route:l.route,position:e},"")}function ve(e,t=null){Ue(),l.route=e;let a=new URL(location.href);a.hash=e.tab==="guide"&&e.company===null?"guide":"",history.pushState({sb:!0,route:l.route,position:t},"",a),ne(t,!0)}function De(){l.route.company!==null&&l.route.from&&history.back()}function U(){let e=y.leads;i("#search").value=e.q,i("#filter").innerHTML=E(["All stages",...Z],e.stage),i("#kindFilter").innerHTML=E(["All types",...Y],e.type);let t=r.data.map((a,o)=>({x:a,i:o})).filter(({x:a})=>(a.name+" "+(a.domain||"")).toLowerCase().includes(e.q.toLowerCase().trim())&&(e.stage==="All stages"||e.stage===a.stage)&&(e.type==="All types"||e.type===a.type));i("#result-count").textContent=`${t.length} ${t.length===1?"lead":"leads"}`,i("#list").innerHTML=t.length?t.slice(0,e.shown).map(({x:a,i:o})=>`<button class="lead ${o===(l.route.company??e.selected)?"active":""}" data-act="company" data-c="${o}" data-focus="lead${o}"><span class="spread"><strong>${p(a.name)}</strong>${de(a.stage)}</span><span class="meta">${p(a.type)}${a.domain?" \xB7 "+p(a.domain):""}</span></button>`).join("")+(t.length>e.shown?'<button class="btn" data-act="moreLeads">Show more leads</button>':""):H(r.data.length?"No leads match those filters.":"Add or import a company to get started.")}function re(e){return l.targetMark===e?" jump":""}function K(){let e=l.route.company??y.leads.selected,t=r.data[e],a=Le[l.route.from||"leads"];if(!t){i("#work").innerHTML='<section class="card intro"><span class="upper">Getting started</span><h1>Your lead queue is empty</h1><p>Add your first company or import a CSV from your existing list. Nothing is pulled from Apollo or LeadOcean automatically.</p><div class="actions"><button class="btn primary" data-act="newLead">+ Add lead</button><button class="btn" data-act="import">Import CSV</button></div></section>';return}let o=t.tasks.filter(n=>!n.done).sort((n,d)=>(n.date||"9999").localeCompare(d.date||"9999"))[0];i("#work").innerHTML=`
+  </div>`;for(let a of e.querySelectorAll("[data-guide-section]"))a.addEventListener("toggle",()=>{let o=a.dataset.guideSection;a.open?ue.add(o):ue.delete(o)})}var Z=["New","Ready","Contacted","Follow-up needed","Closed"],Y=["Shopify brand","Agency partner"],I=["Lewis","Jack"],he={leads:"Leads",tasks:"Tasks",activity:"Activity",guide:"Guide"},He=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"Europe/London"}),ge=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/London"}),te=(e=new Date)=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(e),W=e=>{let t=new Date(te()+"T12:00:00Z");return t.setUTCDate(t.getUTCDate()+e),t.toISOString().slice(0,10)},L=e=>e?He.format(new Date(e+"T12:00:00Z")):"No due date",Se=(e,t,a,o="Lewis",s=!1)=>({id:e,text:t,date:a,owner:o,done:s}),ae=(e,t,a,o,s,n,d)=>({name:e,domain:t,type:a,stage:o,summary:s,signal:n,source:d,meta:"",people:[],notes:[],tasks:[],blocked:!1,last:null}),Le=e=>`${L(te(new Date(e)))} \xB7 ${ge.format(new Date(e))}`,j=e=>e.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email)?e.email:"",oe=e=>{let t,a=String(e||"").trim();if(!a)return"";try{t=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(a)?a:"https://"+a)}catch{return null}return!["https:","http:"].includes(t.protocol)||t.username||t.password||t.port||!/^([a-z0-9-]+\.)+[a-z]{2,63}$/i.test(t.hostname)?null:t.hostname.toLowerCase().replace(/^www\./,"")},ze=0,fe=()=>crypto.randomUUID?.()||Date.now().toString(36)+"-"+ ++ze;var l={route:{tab:"leads",company:null},targetMark:"",expanded:-1},y={leads:{q:"",stage:"All stages",type:"All types",selected:0,shown:60},tasks:{scope:"Today",owner:"Everyone",date:""},activity:{kind:"All actions",who:"Everyone"}},Ae={leads:"Lead queue",tasks:"Tasks",activity:"Activity",guide:"Guide"},ye={},ne;function Ee(e){ne=e,location.hash==="#guide"&&(l.route={tab:"guide",company:null}),"scrollRestoration"in history&&(history.scrollRestoration="manual"),history.replaceState({sb:!0,route:l.route,position:null},""),addEventListener("popstate",t=>{t.state?.sb&&(N().open&&N().close(),l.route=t.state.route,ne(t.state.position,!0))})}function De(e,t=""){let a=l.route.tab;a==="leads"&&(y.leads.selected=e),l.route.company!==null&&a==="leads"?(l.route={...l.route,company:e,target:t},history.replaceState({sb:!0,route:l.route,position:null},""),ne(null,!0)):ve({tab:a,company:e,from:a,target:t})}var se=()=>({y:window.scrollY,q:i("#queue").scrollTop,focus:document.activeElement?.dataset?.focus||""});function Ne(){i("#nav").innerHTML=Object.keys(he).map(e=>`<button data-act="tab" data-tab="${e}" ${e===l.route.tab?'aria-current="page"':""}>${q(e)}${he[e]}</button>`).join("")}function Be(){let e=se();l.route.company===null&&(ye[l.route.tab]=e),history.replaceState({sb:!0,route:l.route,position:e},"")}function ve(e,t=null){Be(),l.route=e;let a=new URL(location.href);a.hash=e.tab==="guide"&&e.company===null?"guide":"",history.pushState({sb:!0,route:l.route,position:t},"",a),ne(t,!0)}function Me(){l.route.company!==null&&l.route.from&&history.back()}function U(){let e=y.leads;i("#search").value=e.q,i("#filter").innerHTML=E(["All stages",...Z],e.stage),i("#kindFilter").innerHTML=E(["All types",...Y],e.type);let t=r.data.map((a,o)=>({x:a,i:o})).filter(({x:a})=>(a.name+" "+(a.domain||"")).toLowerCase().includes(e.q.toLowerCase().trim())&&(e.stage==="All stages"||e.stage===a.stage)&&(e.type==="All types"||e.type===a.type));i("#result-count").textContent=`${t.length} ${t.length===1?"lead":"leads"}`,i("#list").innerHTML=t.length?t.slice(0,e.shown).map(({x:a,i:o})=>`<button class="lead ${o===(l.route.company??e.selected)?"active":""}" data-act="company" data-c="${o}" data-focus="lead${o}"><span class="spread"><strong>${p(a.name)}</strong>${de(a.stage)}</span><span class="meta">${p(a.type)}${a.domain?" \xB7 "+p(a.domain):""}</span></button>`).join("")+(t.length>e.shown?'<button class="btn" data-act="moreLeads">Show more leads</button>':""):H(r.data.length?"No leads match those filters.":"Add or import a company to get started.")}function re(e){return l.targetMark===e?" jump":""}function K(){let e=l.route.company??y.leads.selected,t=r.data[e],a=Ae[l.route.from||"leads"];if(!t){i("#work").innerHTML='<section class="card intro"><span class="upper">Getting started</span><h1>Your lead queue is empty</h1><p>Add your first company or import a CSV from your existing list. Nothing is pulled from Apollo or LeadOcean automatically.</p><div class="actions"><button class="btn primary" data-act="newLead">+ Add lead</button><button class="btn" data-act="import">Import CSV</button></div></section>';return}let o=t.tasks.filter(n=>!n.done).sort((n,d)=>(n.date||"9999").localeCompare(d.date||"9999"))[0];i("#work").innerHTML=`
 ${l.route.company!==null?`<button class="back" data-act="back">${q("back")} Back to ${a}</button>`:""}
 <section class="hero${re("hero")}" id="hero" tabindex="-1"><div><span class="upper">Company record</span><h1>${p(t.name)}</h1><p class="sub">${p(t.type)}${t.domain?` \xB7 <a href="https://${p(t.domain)}" target="_blank" rel="noopener noreferrer">${p(t.domain)}</a>`:""}</p><div class="stateline">${de(t.stage)}${t.last?`<span class="sub">Last outcome: ${p(t.last)}</span>`:""}</div><div class="actions"><button class="btn" data-act="note">+ Note</button><button class="btn" data-act="task">+ Task</button><button class="btn primary" data-act="outcome" ${t.blocked?"disabled":""}>Log outcome</button></div></div>
 <button class="statusselect" data-act="status">Edit lead</button></section>
 ${t.blocked?'<p class="warning"><strong>Do not contact</strong><span>Phone and email links are hidden.</span></p>':""}
-${o?`<div class="next-action"><div><strong>Next action</strong><p class="sub">${p(o.text)} \xB7 ${p(o.owner)} \xB7 ${S(o.date)}</p></div><button class="quiet" data-act="jump" data-target="task-${o.id}">View</button></div>`:""}
+${o?`<div class="next-action"><div><strong>Next action</strong><p class="sub">${p(o.text)} \xB7 ${p(o.owner)} \xB7 ${L(o.date)}</p></div><button class="quiet" data-act="jump" data-target="task-${o.id}">View</button></div>`:""}
 <div class="overview"><div class="pane"><section class="card"><h2>Company summary</h2><p>${p(t.summary||"No summary yet.")}</p>${t.signal?`<div class="signal"><b>Why reach out?</b> ${p(t.signal)}</div>`:""}${t.source?`<p class="source-label" style="margin-top:8px">Source: ${p(t.source)}</p>`:""}</section>
 <section class="card"><div class="people-head"><h2>People <span class="sub">(${t.people.length})</span></h2><button class="btn" data-act="addPerson">+ Add person</button></div>${t.people.length?"":'<p class="empty">No contacts yet. Add a person you already know or import your lead list.</p>'}
 ${t.people.map((n,d)=>`<div id="p-${d}" tabindex="-1" class="person${re("p-"+d)}"><button class="row person-toggle" data-act="person" data-n="${d}" aria-expanded="${l.expanded===d}"><span class="avatar">${p(n.name.split(" ").map(x=>x[0]).join(""))}</span><span class="identity"><strong>${p(n.name)}</strong><span class="sub" style="display:block">${p(n.role)}</span></span><span class="link-label">${l.expanded===d?"Hide":"Contact"}</span></button>${l.expanded===d?`<div class="pending">${t.blocked?"<p>Contact details are hidden for this company.</p>":`${j(n)?`<p><a class="contact-link" href="mailto:${p(j(n))}">${p(j(n))}</a></p>`:""}${n.phone&&/^[+0-9 ()-]{6,30}$/.test(n.phone)?`<p><a class="contact-link" href="tel:${p(n.phone.replace(/[^+0-9]/g,""))}">${p(n.phone)}</a></p>`:""}${!j(n)&&!n.phone?"<p>No contact details recorded. Live reveals are off.</p>":""}${n.dummy?'<p class="source-label">Dummy contact details</p>':""}${r.demoMode&&!n.phone?`<button class="btn primary" data-act="demoReveal" data-n="${d}">Reveal dummy contact</button>`:""}<button class="btn" data-act="editPerson" data-n="${d}">Edit contact</button>`}</div>`:""}</div>`).join("")}</section></div>
-<div class="pane"><section class="card"><h2>Company tasks</h2>${t.tasks.length?t.tasks.map(n=>`<div tabindex="-1" id="task-${n.id}" class="task item${n.done?" done":""}${re("task-"+n.id)}">${Q(n,e)}<span class="deets"><strong>${p(n.text)}</strong><small>${S(n.date)} \xB7 ${p(n.owner)}</small></span><button class="quick" data-act="editTask" data-c="${e}" data-id="${p(n.id)}" aria-label="Edit task: ${p(n.text)}">${q("more")}</button></div>`).join(""):'<p class="empty">No tasks yet.</p>'}</section>
-<section class="card"><h2>Notes &amp; outcomes</h2>${t.notes.length?t.notes.map(n=>`<div tabindex="-1" id="note-${n.id}" class="entry${re("note-"+n.id)}"><p class="note-content">${p(n.text)}</p><div class="note-footer"><div class="meta">${p(n.author)} \xB7 ${Ce(n.ts)}</div><button type="button" class="quiet note-edit" data-act="editNote" data-c="${e}" data-id="${p(n.id)}">Edit note</button></div></div>`).join(""):'<p class="empty">No notes yet.</p>'}</section></div></div><p class="hint">Provider reveals and outbound automation are off.</p>`;let s=i('.bottom [data-act="outcome"]');s.disabled=t.blocked}function Ne(){let e=i("#root"),t=y.activity,a=r.events.filter(s=>(t.kind==="All actions"||s.kind===t.kind)&&(t.who==="Everyone"||s.author===t.who)),o=new Map;a.forEach(s=>{let n=te(new Date(s.ts));o.has(n)||o.set(n,[]),o.get(n).push(s)}),e.innerHTML=`<header class="roothead"><span class="upper">Sales changelog</span><h1>Activity</h1><p class="sub">See who did what, and tap an entry to go straight to it.</p></header>
-<div class="roottools"><select id="action-filter" aria-label="Filter by action">${E(["All actions","Contact revealed","Note added","Note edited","Task created","Task edited","Task completed","Task reopened","Task rescheduled","Stage changed","Lead type changed","Outcome logged","Do not contact changed","Lead added","Lead updated","Person added","Person updated"],t.kind)}</select><select id="who" aria-label="Filter by teammate">${E(["Everyone",...P],t.who)}</select></div>
-${o.size?[...o].map(([s,n])=>`<section class="agenda-group"><h2>${s===W(0)?"Today <span>"+S(s)+"</span>":S(s)}</h2><div class="feed">${n.map(d=>`<button class="feed-row" data-act="company" data-c="${d.c}" data-target="${d.target}" data-focus="event-${p(d.ts)}-${d.c}-${p(d.target)}"><span class="avatar">${p(d.author.slice(0,1))}</span><span><strong>${p(d.kind)} \xB7 ${p(r.data[d.c].name)}</strong><small>${p(d.summary)}</small><small>${p(d.author)} \xB7 ${ge.format(new Date(d.ts))}</small></span><span class="trail">${q("next")}</span></button>`).join("")}</div></section>`).join(""):H("No actions match those filters.")}`}function Me(){let e=i("#root"),t=()=>r.data.flatMap((c,m)=>c.tasks.map(u=>({t:u,c:m}))),a=y.tasks,o=t(),s=({t:c})=>a.owner==="Everyone"||c.owner===a.owner,n=o.filter(s).filter(({t:c})=>!c.done),d=W(0),x=n.filter(({t:c})=>c.date===d).length,g=n.filter(({t:c})=>c.date&&c.date<d).length,f=o.filter(s).filter(({t:c})=>a.date?c.date===a.date&&(a.scope==="Done"?c.done:!c.done):a.scope==="Done"?c.done:!c.done&&(a.scope==="Today"?c.date===d:a.scope==="Overdue"?c.date&&c.date<d:!c.date||c.date>d)),k=new Map;f.sort((c,m)=>(c.t.date||"9999").localeCompare(m.t.date||"9999")).forEach(c=>{let m=c.t.date||"";k.has(m)||k.set(m,[]),k.get(m).push(c)}),e.innerHTML=`<header class="roothead"><span class="upper">Follow-up agenda</span><h1>Tasks</h1><p class="sub">${x} due today \xB7 ${g} overdue</p></header>
-<div class="roottools"><input type="date" id="pickdate" aria-label="Pick an exact due date" title="Pick an exact due date" value="${p(a.date)}"><select id="owner" aria-label="Filter by task owner">${E(["Everyone",...P],a.owner)}</select></div>
+<div class="pane"><section class="card"><h2>Company tasks</h2>${t.tasks.length?t.tasks.map(n=>`<div tabindex="-1" id="task-${n.id}" class="task item${n.done?" done":""}${re("task-"+n.id)}">${Q(n,e)}<span class="deets"><strong>${p(n.text)}</strong><small>${L(n.date)} \xB7 ${p(n.owner)}</small></span><button class="quick" data-act="editTask" data-c="${e}" data-id="${p(n.id)}" aria-label="Edit task: ${p(n.text)}">${q("more")}</button></div>`).join(""):'<p class="empty">No tasks yet.</p>'}</section>
+<section class="card"><h2>Notes &amp; outcomes</h2>${t.notes.length?t.notes.map(n=>`<div tabindex="-1" id="note-${n.id}" class="entry${re("note-"+n.id)}"><p class="note-content">${p(n.text)}</p><div class="note-footer"><div class="meta">${p(n.author)} \xB7 ${Le(n.ts)}</div><button type="button" class="quiet note-edit" data-act="editNote" data-c="${e}" data-id="${p(n.id)}">Edit note</button></div></div>`).join(""):'<p class="empty">No notes yet.</p>'}</section></div></div><p class="hint">Provider reveals and outbound automation are off.</p>`;let s=i('.bottom [data-act="outcome"]');s.disabled=t.blocked}function qe(){let e=i("#root"),t=y.activity,a=r.events.filter(s=>(t.kind==="All actions"||s.kind===t.kind)&&(t.who==="Everyone"||s.author===t.who)),o=new Map;a.forEach(s=>{let n=te(new Date(s.ts));o.has(n)||o.set(n,[]),o.get(n).push(s)}),e.innerHTML=`<header class="roothead"><span class="upper">Sales changelog</span><h1>Activity</h1><p class="sub">See who did what, and tap an entry to go straight to it.</p></header>
+<div class="roottools"><select id="action-filter" aria-label="Filter by action">${E(["All actions","Contact revealed","Note added","Note edited","Task created","Task edited","Task completed","Task reopened","Task rescheduled","Stage changed","Lead type changed","Outcome logged","Do not contact changed","Lead added","Lead updated","Person added","Person updated"],t.kind)}</select><select id="who" aria-label="Filter by teammate">${E(["Everyone",...I],t.who)}</select></div>
+${o.size?[...o].map(([s,n])=>`<section class="agenda-group"><h2>${s===W(0)?"Today <span>"+L(s)+"</span>":L(s)}</h2><div class="feed">${n.map(d=>`<button class="feed-row" data-act="company" data-c="${d.c}" data-target="${d.target}" data-focus="event-${p(d.ts)}-${d.c}-${p(d.target)}"><span class="avatar">${p(d.author.slice(0,1))}</span><span><strong>${p(d.kind)} \xB7 ${p(r.data[d.c].name)}</strong><small>${p(d.summary)}</small><small>${p(d.author)} \xB7 ${ge.format(new Date(d.ts))}</small></span><span class="trail">${q("next")}</span></button>`).join("")}</div></section>`).join(""):H("No actions match those filters.")}`}function je(){let e=i("#root"),t=()=>r.data.flatMap((c,m)=>c.tasks.map(u=>({t:u,c:m}))),a=y.tasks,o=t(),s=({t:c})=>a.owner==="Everyone"||c.owner===a.owner,n=o.filter(s).filter(({t:c})=>!c.done),d=W(0),x=n.filter(({t:c})=>c.date===d).length,g=n.filter(({t:c})=>c.date&&c.date<d).length,f=o.filter(s).filter(({t:c})=>a.date?c.date===a.date&&(a.scope==="Done"?c.done:!c.done):a.scope==="Done"?c.done:!c.done&&(a.scope==="Today"?c.date===d:a.scope==="Overdue"?c.date&&c.date<d:!c.date||c.date>d)),k=new Map;f.sort((c,m)=>(c.t.date||"9999").localeCompare(m.t.date||"9999")).forEach(c=>{let m=c.t.date||"";k.has(m)||k.set(m,[]),k.get(m).push(c)}),e.innerHTML=`<header class="roothead"><span class="upper">Follow-up agenda</span><h1>Tasks</h1><p class="sub">${x} due today \xB7 ${g} overdue</p></header>
+<div class="roottools"><input type="date" id="pickdate" aria-label="Pick an exact due date" title="Pick an exact due date" value="${p(a.date)}"><select id="owner" aria-label="Filter by task owner">${E(["Everyone",...I],a.owner)}</select></div>
 <div class="segments" aria-label="Task views">${["Today","Overdue","Upcoming","Done"].map(c=>`<button class="segment" data-act="scope" data-value="${c}" aria-pressed="${!a.date&&a.scope===c}">${c}</button>`).join("")}</div>
-${a.date?`<p class="sub" style="margin:0 0 12px">Showing ${a.scope==="Done"?"completed":"open"} tasks due ${S(a.date)} \xB7 <button class="quiet" data-act="clearDate">Clear date</button></p>`:""}
-${k.size?[...k].map(([c,m])=>`<section class="agenda-group"><h2>${c===d?"Today <span>"+S(c)+"</span>":c===W(1)?"Tomorrow <span>"+S(c)+"</span>":S(c)} <span>\xB7 ${m.length}</span></h2><div class="agenda">${m.map(({t:u,c:w})=>`<div class="agenda-row">${Q(u,w)}<button class="record" data-act="company" data-c="${w}" data-target="task-${u.id}" data-focus="agenda-${u.id}"><strong>${p(u.text)}</strong><small>${p(r.data[w].name)} \xB7 ${p(u.owner)}${r.data[w].blocked?" \xB7 Do not contact":""}</small></button><button class="quick" data-act="editTask" data-c="${w}" data-id="${p(u.id)}" aria-label="Edit task: ${p(u.text)}">${q("more")}</button></div>`).join("")}</div></section>`).join(""):H(a.date?"No tasks match that date.":"No tasks in this view.")}`}function Ve(e,t=window){let a=t.visualViewport,o=null,s=()=>{o=null,!(!a||!e.open)&&(e.style.setProperty("--dialog-viewport-height",`${a.height}px`),e.style.setProperty("--dialog-viewport-top",`${a.offsetTop}px`))},n=()=>{o===null&&e.open&&(o=t.requestAnimationFrame(s))};return a?.addEventListener("resize",n),a?.addEventListener("scroll",n),t.addEventListener("resize",n),e.addEventListener("close",()=>{o!==null&&t.cancelAnimationFrame(o),o=null,e.style.removeProperty("--dialog-viewport-height"),e.style.removeProperty("--dialog-viewport-top")}),s}var qe;function ie(e){if(qe??=Ve(e),matchMedia("(max-width: 720px) and (pointer: coarse)").matches){let t=e.querySelector("h2");t.tabIndex=-1,t.setAttribute("autofocus","")}e.showModal(),qe()}function je(e){if(e.length>5e5)throw Error("CSV is over 500 KB. Split it into smaller files.");let t=e.replace(/^\uFEFF/,""),a=[],o=[],s="",n=!1,d=()=>{o.push(s),o.some(m=>m.trim())&&a.push(o),o=[],s=""};for(let m=0;m<t.length;m++){let u=t[m];n?u==='"'?t[m+1]==='"'?(s+='"',m++):n=!1:s+=u:u==='"'&&s===""?n=!0:u===","?(o.push(s),s=""):u===`
+${a.date?`<p class="sub" style="margin:0 0 12px">Showing ${a.scope==="Done"?"completed":"open"} tasks due ${L(a.date)} \xB7 <button class="quiet" data-act="clearDate">Clear date</button></p>`:""}
+${k.size?[...k].map(([c,m])=>`<section class="agenda-group"><h2>${c===d?"Today <span>"+L(c)+"</span>":c===W(1)?"Tomorrow <span>"+L(c)+"</span>":L(c)} <span>\xB7 ${m.length}</span></h2><div class="agenda">${m.map(({t:u,c:w})=>`<div class="agenda-row">${Q(u,w)}<button class="record" data-act="company" data-c="${w}" data-target="task-${u.id}" data-focus="agenda-${u.id}"><strong>${p(u.text)}</strong><small>${p(r.data[w].name)} \xB7 ${p(u.owner)}${r.data[w].blocked?" \xB7 Do not contact":""}</small></button><button class="quick" data-act="editTask" data-c="${w}" data-id="${p(u.id)}" aria-label="Edit task: ${p(u.text)}">${q("more")}</button></div>`).join("")}</div></section>`).join(""):H(a.date?"No tasks match that date.":"No tasks in this view.")}`}function Ge(e,t=window){let a=t.visualViewport,o=null,s=()=>{o=null,!(!a||!e.open)&&(e.style.setProperty("--dialog-viewport-height",`${a.height}px`),e.style.setProperty("--dialog-viewport-top",`${a.offsetTop}px`))},n=()=>{o===null&&e.open&&(o=t.requestAnimationFrame(s))};return a?.addEventListener("resize",n),a?.addEventListener("scroll",n),t.addEventListener("resize",n),e.addEventListener("close",()=>{o!==null&&t.cancelAnimationFrame(o),o=null,e.style.removeProperty("--dialog-viewport-height"),e.style.removeProperty("--dialog-viewport-top")}),s}var Fe;function ie(e){if(Fe??=Ge(e),matchMedia("(max-width: 720px) and (pointer: coarse)").matches){let t=e.querySelector("h2");t.tabIndex=-1,t.setAttribute("autofocus","")}e.showModal(),Fe()}function Oe(e){if(e.length>5e5)throw Error("CSV is over 500 KB. Split it into smaller files.");let t=e.replace(/^\uFEFF/,""),a=[],o=[],s="",n=!1,d=()=>{o.push(s),o.some(m=>m.trim())&&a.push(o),o=[],s=""};for(let m=0;m<t.length;m++){let u=t[m];n?u==='"'?t[m+1]==='"'?(s+='"',m++):n=!1:s+=u:u==='"'&&s===""?n=!0:u===","?(o.push(s),s=""):u===`
 `||u==="\r"?(u==="\r"&&t[m+1]===`
-`&&m++,d()):s+=u}if(n)throw Error("A quoted CSV field is missing its closing quote.");if((s||o.length)&&d(),a.length<2)throw Error("Include a header row and at least one lead.");if(a.length>1001)throw Error("Import up to 1,000 rows at a time.");let x=a[0].map(m=>m.trim().toLowerCase().replace(/[^a-z0-9]/g,"")),g=(...m)=>x.findIndex(u=>m.includes(u)),f={name:g("company","companyname","organization","organisation","organizationname","organisationname","accountname","companyorganization"),domain:g("domain","companydomain","website","companywebsite","companyurl","primarydomain"),type:g("type","leadtype"),summary:g("summary","description","companydescription"),signal:g("whyreachout","signal"),source:g("source","provider"),person:g("contactname","person","personname","fullname"),first:g("firstname"),last:g("lastname"),role:g("role","title","jobtitle"),email:g("email","workemail","businessemail"),phone:g("phone","workphone","phonenumber","mobile","mobilephone","workdirectphone")};if(f.name<0&&f.domain<0)throw Error("Missing a Company or Domain column.");let k=new Map,c=0;for(let m of a.slice(1)){let u=(L,A=500)=>String(m[f[L]]??"").trim().slice(0,A),w=oe(u("domain")),b=u("name",180)||w;if(!b||w===null){c++;continue}let h=w||"name:"+b.toLowerCase(),C=u("type").toLowerCase()==="agency partner"?"Agency partner":"Shopify brand";k.has(h)||k.set(h,ae(b,w,C,"New",u("summary"),u("signal"),u("source",80)||"CSV import"));let T=u("person",150)||[u("first",75),u("last",75)].filter(Boolean).join(" "),M=u("email",160),V=u("phone",30),z=u("role",120);if(T&&(M||V||z)){let L=k.get(h),A={name:T,role:z,email:j({email:M}),phone:/^[+0-9 ()-]{6,30}$/.test(V)?V:""};!L.people.some(v=>v.name.toLowerCase()===T.toLowerCase()&&v.email===A.email)&&L.people.length<300&&L.people.push(A)}}return{leads:[...k.values()],skipped:c}}function Fe(e,t){let a=N(),o=l.route.company??y.leads.selected,s=r.data[o],n=Number(t.dataset.n),d=s?.people[n],x=e==="newLead"||e==="status",g=e==="import";if(!g&&e!=="newLead"&&!s)return;let f=e==="status"?s:null,k,c;x?(k=f?"Edit company":"Add a company",c=F("company-name","Company name",f?.name??"",'maxlength="180" required')+F("company-domain","Website or domain",f?.domain??"",'placeholder="example.co.uk" maxlength="240"')+ce("company-type","Lead type",Y,f?.type||Y[0])+ce("company-stage","Stage",Z,f?.stage||Z[0])+X("company-summary","Company summary",f?.summary??"",'maxlength="1000"')+X("company-signal","Why reach out?",f?.signal??"",'maxlength="500"')+F("company-source","Source",f?.source??"",'maxlength="80" placeholder="e.g. Apollo, LeadOcean, referral"')+(f?`<label><input id="company-dnc" style="width:18px;min-height:18px;vertical-align:middle" type="checkbox" ${f.blocked?"checked":""}> Do not contact</label>`:"")):g?(k="Import company CSV",c='<p class="dlg-note">Use a Company or Domain column. Optional: Lead type, Summary, Source, Contact name (or First name and Last name), Job title, Work email and Phone. Existing companies are skipped, never overwritten.</p><label for="csv-file">CSV file</label><input id="csv-file" type="file" accept=".csv,text/csv">'+X("csv-data","Or paste CSV","",'placeholder="Company,Domain,Lead type"')+'<div class="import-preview" id="csv-preview" hidden></div>'):(k=d?"Edit contact":"Add a contact",c=F("person-name","Name",d?.name??"",'required maxlength="150"')+F("person-role","Job title",d?.role??"",'maxlength="120"')+F("person-email","Work email",d?.email??"",'type="email" maxlength="160"')+F("person-phone","Phone",d?.phone??"",'type="tel" maxlength="30" pattern="[+0-9 ()\\-]{6,30}"')+'<p class="dlg-note">Enter details you already have. This doesn\u2019t query a provider.</p>'),a.innerHTML=`<form id="form"><h2 id="dialog-title">${k}</h2><div class="dialog-body">${c}<p id="form-error" class="warning" role="alert" hidden></p></div><div class="actions"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn primary" id="save-record">${g?"Preview import":"Save"}</button></div></form>`,ie(a);let m=b=>i("#"+b)?.value.trim()??"",u=b=>{let h=i("#form-error");h.hidden=!b,h.textContent=b},w=null;if(g){let b=()=>{w=null,i("#csv-preview").hidden=!0,i("#save-record").textContent="Preview import",u("")};i("#csv-data").oninput=b,i("#csv-file").onchange=async()=>{let h=i("#csv-file").files[0];if(h){if(b(),h.size>5e5){u("CSV is over 500 KB. Split it into smaller files.");return}try{i("#csv-data").value=await h.text()}catch{u("Unable to open this file. Paste its CSV text instead.")}}}}i("#form").onsubmit=b=>{if(b.preventDefault(),!r.saving){u("");try{if(g){if(!w){let L=je(m("csv-data")),A=new Set(r.data.map(R=>R.domain||"name:"+R.name.toLowerCase())),v=L.leads.filter(R=>!A.has(R.domain||"name:"+R.name.toLowerCase())),D=L.leads.length-v.length;if(!v.length)throw Error(`No new companies to import (${D} already present, ${L.skipped} invalid rows).`);if(r.data.length+v.length>5e3)throw Error("This workspace supports up to 5,000 companies.");w=v;let I=i("#csv-preview");I.hidden=!1,I.textContent=`${v.length} new companies \xB7 ${D} already present \xB7 ${L.skipped} invalid rows. First: ${v.slice(0,3).map(R=>R.name).join(", ")}`,i("#save-record").textContent="Import "+v.length;return}for(let L of w){let A=r.data.push(L)-1;$("Lead added",A,"hero","Imported from CSV",r.selectedActor)}a.close(),O(`${w.length} companies imported`);return}if(x){let L=m("company-name"),A=oe(m("company-domain"));if(!L)throw Error("Enter a company name.");if(A===null)throw Error("Enter a valid website or domain.");if(A&&r.data.some((D,I)=>D.domain===A&&(!f||I!==o)))throw Error("A lead with that domain is already in the queue.");let v=ae(L,A,m("company-type"),m("company-stage"),m("company-summary"),m("company-signal"),m("company-source"));if(f){let D=i("#company-dnc").checked;f.stage!==v.stage&&$("Stage changed",o,"hero",f.stage+" \u2192 "+v.stage,r.selectedActor),f.type!==v.type&&$("Lead type changed",o,"hero",f.type+" \u2192 "+v.type,r.selectedActor),f.blocked!==D&&$("Do not contact changed",o,"hero",D?"Contact paused":"Contact allowed",r.selectedActor),["name","domain","summary","signal","source"].some(I=>f[I]!==v[I])&&$("Lead updated",o,"hero","Company details edited",r.selectedActor),Object.assign(f,{name:v.name,domain:v.domain,type:v.type,stage:v.stage,summary:v.summary,signal:v.signal,source:v.source,blocked:D})}else{if(r.data.length>=5e3)throw Error("This workspace supports up to 5,000 companies.");let D=r.data.push(v)-1;$("Lead added",D,"hero","Company added manually",r.selectedActor),y.leads.selected=D}a.close(),O(f?"Company updated":"Company added");return}let h=m("person-name"),C=m("person-role"),T=m("person-email"),M=m("person-phone");if(!h||T&&!j({email:T})||M&&!/^[+0-9 ()-]{6,30}$/.test(M))throw Error("Check the contact name, email and phone.");if(s.blocked&&(T||M))throw Error("Remove the do-not-contact flag before editing these contact details.");let V={name:h,role:C,email:T,phone:M};if(!d&&s.people.length>=300)throw Error("This company has reached the contact limit.");let z=d?n:s.people.length;d?s.people[n]=V:s.people.push(V),$(d?"Person updated":"Person added",o,"p-"+z,[h,C].filter(Boolean).join(" \xB7 "),r.selectedActor),l.expanded=z,a.close(),O(d?"Contact updated":"Contact added")}catch(h){u(h.message)}}}}function Oe(e,t){let a=N(),o=t.dataset.c!=null?Number(t.dataset.c):l.route.company??y.leads.selected,s=r.data[o],n=s?.tasks.find(c=>c.id===t.dataset.id),d=s?.notes.find(c=>c.id===t.dataset.id),x=Number(t.dataset.n);if(["newLead","import","addPerson","editPerson","status"].includes(e)){Fe(e,t);return}if(!s||["outcome","demoReveal"].includes(e)&&s.blocked)return;let g="",f="",k="Save";if(e==="note"||e==="editNote"){if(e==="editNote"&&!d)return;g=d?"Edit note":"Add note",f=`<label for="val">What happened?</label><textarea id="val" required maxlength="${Math.max(500,d?.text.length??0)}" placeholder="e.g. Asked me to call back on Friday">${p(d?.text??"")}</textarea>`}if(e==="task"||e==="editTask"){if(e==="editTask"&&!n)return;g=n?"Edit task":"Add task";let c=n?.owner??r.selectedActor,m=n&&c&&!P.includes(c)?[...P,c]:P;f=`<label for="val">Next action</label><input id="val" value="${p(n?.text??"")}" maxlength="110" required placeholder="e.g. Call the ecommerce lead">
+`&&m++,d()):s+=u}if(n)throw Error("A quoted CSV field is missing its closing quote.");if((s||o.length)&&d(),a.length<2)throw Error("Include a header row and at least one lead.");if(a.length>1001)throw Error("Import up to 1,000 rows at a time.");let x=a[0].map(m=>m.trim().toLowerCase().replace(/[^a-z0-9]/g,"")),g=(...m)=>x.findIndex(u=>m.includes(u)),f={name:g("company","companyname","organization","organisation","organizationname","organisationname","accountname","companyorganization"),domain:g("domain","companydomain","website","companywebsite","companyurl","primarydomain"),type:g("type","leadtype"),summary:g("summary","description","companydescription"),signal:g("whyreachout","signal"),source:g("source","provider"),person:g("contactname","person","personname","fullname"),first:g("firstname"),last:g("lastname"),role:g("role","title","jobtitle"),email:g("email","workemail","businessemail"),phone:g("phone","workphone","phonenumber","mobile","mobilephone","workdirectphone")};if(f.name<0&&f.domain<0)throw Error("Missing a Company or Domain column.");let k=new Map,c=0;for(let m of a.slice(1)){let u=(S,A=500)=>String(m[f[S]]??"").trim().slice(0,A),w=oe(u("domain")),b=u("name",180)||w;if(!b||w===null){c++;continue}let h=w||"name:"+b.toLowerCase(),C=u("type").toLowerCase()==="agency partner"?"Agency partner":"Shopify brand";k.has(h)||k.set(h,ae(b,w,C,"New",u("summary"),u("signal"),u("source",80)||"CSV import"));let T=u("person",150)||[u("first",75),u("last",75)].filter(Boolean).join(" "),M=u("email",160),V=u("phone",30),z=u("role",120);if(T&&(M||V||z)){let S=k.get(h),A={name:T,role:z,email:j({email:M}),phone:/^[+0-9 ()-]{6,30}$/.test(V)?V:""};!S.people.some(v=>v.name.toLowerCase()===T.toLowerCase()&&v.email===A.email)&&S.people.length<300&&S.people.push(A)}}return{leads:[...k.values()],skipped:c}}function Ie(e,t){let a=N(),o=l.route.company??y.leads.selected,s=r.data[o],n=Number(t.dataset.n),d=s?.people[n],x=e==="newLead"||e==="status",g=e==="import";if(!g&&e!=="newLead"&&!s)return;let f=e==="status"?s:null,k,c;x?(k=f?"Edit company":"Add a company",c=F("company-name","Company name",f?.name??"",'maxlength="180" required')+F("company-domain","Website or domain",f?.domain??"",'placeholder="example.co.uk" maxlength="240"')+ce("company-type","Lead type",Y,f?.type||Y[0])+ce("company-stage","Stage",Z,f?.stage||Z[0])+X("company-summary","Company summary",f?.summary??"",'maxlength="1000"')+X("company-signal","Why reach out?",f?.signal??"",'maxlength="500"')+F("company-source","Source",f?.source??"",'maxlength="80" placeholder="e.g. Apollo, LeadOcean, referral"')+(f?`<label><input id="company-dnc" style="width:18px;min-height:18px;vertical-align:middle" type="checkbox" ${f.blocked?"checked":""}> Do not contact</label>`:"")):g?(k="Import company CSV",c='<p class="dlg-note">Use a Company or Domain column. Optional: Lead type, Summary, Source, Contact name (or First name and Last name), Job title, Work email and Phone. Existing companies are skipped, never overwritten.</p><label for="csv-file">CSV file</label><input id="csv-file" type="file" accept=".csv,text/csv">'+X("csv-data","Or paste CSV","",'placeholder="Company,Domain,Lead type"')+'<div class="import-preview" id="csv-preview" hidden></div>'):(k=d?"Edit contact":"Add a contact",c=F("person-name","Name",d?.name??"",'required maxlength="150"')+F("person-role","Job title",d?.role??"",'maxlength="120"')+F("person-email","Work email",d?.email??"",'type="email" maxlength="160"')+F("person-phone","Phone",d?.phone??"",'type="tel" maxlength="30" pattern="[+0-9 ()\\-]{6,30}"')+'<p class="dlg-note">Enter details you already have. This doesn\u2019t query a provider.</p>'),a.innerHTML=`<form id="form"><h2 id="dialog-title">${k}</h2><div class="dialog-body">${c}<p id="form-error" class="warning" role="alert" hidden></p></div><div class="actions"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn primary" id="save-record">${g?"Preview import":"Save"}</button></div></form>`,ie(a);let m=b=>i("#"+b)?.value.trim()??"",u=b=>{let h=i("#form-error");h.hidden=!b,h.textContent=b},w=null;if(g){let b=()=>{w=null,i("#csv-preview").hidden=!0,i("#save-record").textContent="Preview import",u("")};i("#csv-data").oninput=b,i("#csv-file").onchange=async()=>{let h=i("#csv-file").files[0];if(h){if(b(),h.size>5e5){u("CSV is over 500 KB. Split it into smaller files.");return}try{i("#csv-data").value=await h.text()}catch{u("Unable to open this file. Paste its CSV text instead.")}}}}i("#form").onsubmit=b=>{if(b.preventDefault(),!r.saving){u("");try{if(g){if(!w){let S=Oe(m("csv-data")),A=new Set(r.data.map(R=>R.domain||"name:"+R.name.toLowerCase())),v=S.leads.filter(R=>!A.has(R.domain||"name:"+R.name.toLowerCase())),D=S.leads.length-v.length;if(!v.length)throw Error(`No new companies to import (${D} already present, ${S.skipped} invalid rows).`);if(r.data.length+v.length>5e3)throw Error("This workspace supports up to 5,000 companies.");w=v;let P=i("#csv-preview");P.hidden=!1,P.textContent=`${v.length} new companies \xB7 ${D} already present \xB7 ${S.skipped} invalid rows. First: ${v.slice(0,3).map(R=>R.name).join(", ")}`,i("#save-record").textContent="Import "+v.length;return}for(let S of w){let A=r.data.push(S)-1;$("Lead added",A,"hero","Imported from CSV",r.selectedActor)}a.close(),O(`${w.length} companies imported`);return}if(x){let S=m("company-name"),A=oe(m("company-domain"));if(!S)throw Error("Enter a company name.");if(A===null)throw Error("Enter a valid website or domain.");if(A&&r.data.some((D,P)=>D.domain===A&&(!f||P!==o)))throw Error("A lead with that domain is already in the queue.");let v=ae(S,A,m("company-type"),m("company-stage"),m("company-summary"),m("company-signal"),m("company-source"));if(f){let D=i("#company-dnc").checked;f.stage!==v.stage&&$("Stage changed",o,"hero",f.stage+" \u2192 "+v.stage,r.selectedActor),f.type!==v.type&&$("Lead type changed",o,"hero",f.type+" \u2192 "+v.type,r.selectedActor),f.blocked!==D&&$("Do not contact changed",o,"hero",D?"Contact paused":"Contact allowed",r.selectedActor),["name","domain","summary","signal","source"].some(P=>f[P]!==v[P])&&$("Lead updated",o,"hero","Company details edited",r.selectedActor),Object.assign(f,{name:v.name,domain:v.domain,type:v.type,stage:v.stage,summary:v.summary,signal:v.signal,source:v.source,blocked:D})}else{if(r.data.length>=5e3)throw Error("This workspace supports up to 5,000 companies.");let D=r.data.push(v)-1;$("Lead added",D,"hero","Company added manually",r.selectedActor),y.leads.selected=D}a.close(),O(f?"Company updated":"Company added");return}let h=m("person-name"),C=m("person-role"),T=m("person-email"),M=m("person-phone");if(!h||T&&!j({email:T})||M&&!/^[+0-9 ()-]{6,30}$/.test(M))throw Error("Check the contact name, email and phone.");if(s.blocked&&(T||M))throw Error("Remove the do-not-contact flag before editing these contact details.");let V={name:h,role:C,email:T,phone:M};if(!d&&s.people.length>=300)throw Error("This company has reached the contact limit.");let z=d?n:s.people.length;d?s.people[n]=V:s.people.push(V),$(d?"Person updated":"Person added",o,"p-"+z,[h,C].filter(Boolean).join(" \xB7 "),r.selectedActor),l.expanded=z,a.close(),O(d?"Contact updated":"Contact added")}catch(h){u(h.message)}}}}function Pe(e,t){let a=N(),o=t.dataset.c!=null?Number(t.dataset.c):l.route.company??y.leads.selected,s=r.data[o],n=s?.tasks.find(c=>c.id===t.dataset.id),d=s?.notes.find(c=>c.id===t.dataset.id),x=Number(t.dataset.n);if(["newLead","import","addPerson","editPerson","status"].includes(e)){Ie(e,t);return}if(!s||["outcome","demoReveal"].includes(e)&&s.blocked)return;let g="",f="",k="Save";if(e==="note"||e==="editNote"){if(e==="editNote"&&!d)return;g=d?"Edit note":"Add note",f=`<label for="val">What happened?</label><textarea id="val" required maxlength="${Math.max(500,d?.text.length??0)}" placeholder="e.g. Asked me to call back on Friday">${p(d?.text??"")}</textarea>`}if(e==="task"||e==="editTask"){if(e==="editTask"&&!n)return;g=n?"Edit task":"Add task";let c=n?.owner??r.selectedActor,m=n&&c&&!I.includes(c)?[...I,c]:I;f=`<label for="val">Next action</label><input id="val" value="${p(n?.text??"")}" maxlength="110" required placeholder="e.g. Call the ecommerce lead">
       <label for="date">Due date</label><input type="date" id="date" value="${p(n?n.date:W(0))}">
-      <label for="assigned">Assign to</label><select id="assigned">${E(m,c)}</select>`}if(e==="demoReveal"){if(!r.demoMode||!s.people[x]||s.people[x].phone)return;g="Reveal dummy contact?",f='<p class="dlg-note">This uses fictional details only. It won\u2019t call a provider or use a credit.</p>',k="Reveal dummy details"}e==="outcome"&&(g="Log outcome",f=`<label for="result">Outcome</label><select id="result">${E(["No answer","Spoke to someone","Sent email","Interested","Not interested","Do not contact"],"No answer")}</select><label for="val">Details (optional)</label><textarea id="val" maxlength="500" placeholder="Anything worth remembering?"></textarea><label for="date">Create a follow-up (optional)</label><input type="date" id="date">`),g&&(a.innerHTML=`<form id="form"><h2 id="dialog-title">${g}</h2><p class="sub">${p(s.name)}</p><div class="dialog-body">${f}</div><div class="actions"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn primary">${k}</button></div></form>`,ie(a),i("#form").onsubmit=c=>{c.preventDefault();let m=i("#val")?.value.trim()??"";if(r.saving)return;if(["note","task","editNote","editTask"].includes(e)&&!m){i("#val").focus();return}function u(h,C){let T={id:fe(),text:h,author:r.selectedActor,ts:new Date().toISOString()};s.notes.unshift(T),$(C,o,"note-"+T.id,h)}function w(h,C,T){let M=Te(fe(),h,C,T);s.tasks.unshift(M),$("Task created",o,"task-"+M.id,h)}let b="Saved";if(e==="note"&&(u(m,"Note added"),b="Note added"),e==="task"&&(w(m,i("#date").value,i("#assigned").value),b="Task added"),e==="editNote"){if(m===d.text)return a.close();d.text=m,$("Note edited",o,"note-"+d.id,m),b="Note updated"}if(e==="editTask"){let h=i("#date").value,C=i("#assigned").value,T=m!==n.text;if(!T&&h===n.date&&C===n.owner)return a.close();Object.assign(n,{text:m,date:h,owner:C}),$(T?"Task edited":"Task rescheduled",o,"task-"+n.id,`${n.text} \xB7 ${S(h)} \xB7 ${C}`),b="Task updated"}if(e==="outcome"){let h=i("#result").value;s.last=h,u(m?`${h}: ${m}`:h,"Outcome logged");let C=i("#date").value;h==="Do not contact"?(s.blocked=!0,$("Do not contact changed",o,"hero","Contact paused")):C&&w("Follow up after: "+h.toLowerCase(),C,r.selectedActor),b=h==="Do not contact"?"Company marked do not contact":"Outcome logged"}if(e==="demoReveal"){let h=s.people[x];Object.assign(h,{phone:"07700 900123",email:h.email||"contact@example.com",dummy:!0}),$("Contact revealed",o,"p-"+x,h.name+" \xB7 Dummy data"),b="Dummy contact revealed"}a.close(),O(b)})}function _(){l.route.tab==="tasks"?Me():l.route.tab==="guide"?xe():Ne()}function be(e=null,t=!1){let a=l.route.company!==null,o=a||l.route.tab==="leads";if(i("#layout").hidden=!o,i("#layout").classList.toggle("detail",a),i("#queue").hidden=a&&l.route.tab!=="leads",i("#layout").style.gridTemplateColumns=a&&l.route.tab!=="leads"?"minmax(0,1fr)":"",i("#work").style.maxWidth=a&&l.route.tab!=="leads"?"1060px":"",i("#work").style.width="100%",i("#work").style.marginInline=a&&l.route.tab!=="leads"?"auto":"",i("#work").hidden=!o,i("#root").hidden=o,t&&(l.targetMark=l.route.target||"",l.expanded=l.targetMark.startsWith("p-")?Number(l.targetMark.slice(2)):-1),Ee(),o?(U(),K()):_(),t){let s=o?i("#work"):i("#root");s.classList.remove("is-entering","tabpan"),s.offsetWidth,s.classList.add(o?"is-entering":"tabpan"),requestAnimationFrame(()=>{e?(window.scrollTo(0,e.y),i("#queue").scrollTop=e.q,e.focus&&document.querySelector(`[data-focus="${CSS.escape(e.focus)}"]`)?.focus({preventScroll:!0})):(window.scrollTo(0,0),a&&l.targetMark?le(l.targetMark):a&&i("#work .back")?.focus({preventScroll:!0}))})}}function He(){let e=se();l.route.tab==="leads"||l.route.company!==null?(U(),K()):_(),window.scrollTo(0,e.y),i("#queue").scrollTop=e.q}document.addEventListener("click",e=>{let t=e.target.closest("[data-act]");if(!t)return;let{act:a,tab:o,c:s,target:n,n:d,value:x}=t.dataset;if(!r.loaded&&!["tab","back","cancel"].includes(a)){B("Waiting for the workspace to load.");return}if(r.saving&&!["tab","back","cancel","company","person","jump","scope","clearDate"].includes(a)){B("Saving the previous change.");return}if(a==="tab")(o!==l.route.tab||l.route.company!==null)&&ve({tab:o,company:null},ye[o]||null);else if(a==="company")Ae(Number(s),n);else if(a==="back")De();else if(a==="person")l.expanded=l.expanded===Number(d)?-1:Number(d),K(),i(`.person-toggle[data-n="${d}"]`)?.focus({preventScroll:!0});else if(a==="jump")l.targetMark=n,K(),le(n);else if(a==="moreLeads")y.leads.shown+=60,U();else if(a==="scope")y.tasks.scope=x,y.tasks.date="",_(),i(`.segment[data-value="${x}"]`)?.focus({preventScroll:!0});else if(a==="clearDate")y.tasks.date="",_(),i("#pickdate").focus({preventScroll:!0});else if(a==="check"){let g=r.data[Number(s)].tasks.find(f=>f.id===t.dataset.id);g.done=!g.done,$(g.done?"Task completed":"Task reopened",Number(s),"task-"+g.id,g.text),O(g.done?"Task completed":"Task reopened")}else a==="cancel"?N().close():Oe(a,t)});i("#search").addEventListener("input",e=>{y.leads.q=e.target.value,y.leads.shown=60,U()});document.addEventListener("change",e=>{let t=e.target.id,a=e.target.value;t==="filter"&&(y.leads.stage=a,y.leads.shown=60,U()),t==="kindFilter"&&(y.leads.type=a,y.leads.shown=60,U());let o={pickdate:["tasks","date"],owner:["tasks","owner"],"action-filter":["activity","kind"],who:["activity","who"]};if(o[t]){let[s,n]=o[t];y[s][n]=a,_(),document.getElementById(t)?.focus({preventScroll:!0})}});Se(be);$e({refresh:He,render(){l.route.company!==null&&!r.data[l.route.company]&&(l.route={tab:"leads",company:null}),be(se())}});be();ee();})();
+      <label for="assigned">Assign to</label><select id="assigned">${E(m,c)}</select>`}if(e==="demoReveal"){if(!r.demoMode||!s.people[x]||s.people[x].phone)return;g="Reveal dummy contact?",f='<p class="dlg-note">This uses fictional details only. It won\u2019t call a provider or use a credit.</p>',k="Reveal dummy details"}e==="outcome"&&(g="Log outcome",f=`<label for="result">Outcome</label><select id="result">${E(["No answer","Spoke to someone","Sent email","Interested","Not interested","Do not contact"],"No answer")}</select><label for="val">Details (optional)</label><textarea id="val" maxlength="500" placeholder="Anything worth remembering?"></textarea><label for="date">Create a follow-up (optional)</label><input type="date" id="date">`),g&&(a.innerHTML=`<form id="form"><h2 id="dialog-title">${g}</h2><p class="sub">${p(s.name)}</p><div class="dialog-body">${f}</div><div class="actions"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn primary">${k}</button></div></form>`,ie(a),i("#form").onsubmit=c=>{c.preventDefault();let m=i("#val")?.value.trim()??"";if(r.saving)return;if(["note","task","editNote","editTask"].includes(e)&&!m){i("#val").focus();return}function u(h,C){let T={id:fe(),text:h,author:r.selectedActor,ts:new Date().toISOString()};s.notes.unshift(T),$(C,o,"note-"+T.id,h)}function w(h,C,T){let M=Se(fe(),h,C,T);s.tasks.unshift(M),$("Task created",o,"task-"+M.id,h)}let b="Saved";if(e==="note"&&(u(m,"Note added"),b="Note added"),e==="task"&&(w(m,i("#date").value,i("#assigned").value),b="Task added"),e==="editNote"){if(m===d.text)return a.close();d.text=m,$("Note edited",o,"note-"+d.id,m),b="Note updated"}if(e==="editTask"){let h=i("#date").value,C=i("#assigned").value,T=m!==n.text;if(!T&&h===n.date&&C===n.owner)return a.close();Object.assign(n,{text:m,date:h,owner:C}),$(T?"Task edited":"Task rescheduled",o,"task-"+n.id,`${n.text} \xB7 ${L(h)} \xB7 ${C}`),b="Task updated"}if(e==="outcome"){let h=i("#result").value;s.last=h,u(m?`${h}: ${m}`:h,"Outcome logged");let C=i("#date").value;h==="Do not contact"?(s.blocked=!0,$("Do not contact changed",o,"hero","Contact paused")):C&&w("Follow up after: "+h.toLowerCase(),C,r.selectedActor),b=h==="Do not contact"?"Company marked do not contact":"Outcome logged"}if(e==="demoReveal"){let h=s.people[x];Object.assign(h,{phone:"07700 900123",email:h.email||"contact@example.com",dummy:!0}),$("Contact revealed",o,"p-"+x,h.name+" \xB7 Dummy data"),b="Dummy contact revealed"}a.close(),O(b)})}function _(){l.route.tab==="tasks"?je():l.route.tab==="guide"?Ce():qe()}function be(e=null,t=!1){let a=l.route.company!==null,o=a||l.route.tab==="leads";if(i("#layout").hidden=!o,i("#layout").classList.toggle("detail",a),i("#queue").hidden=a&&l.route.tab!=="leads",i("#layout").style.gridTemplateColumns=a&&l.route.tab!=="leads"?"minmax(0,1fr)":"",i("#work").style.maxWidth=a&&l.route.tab!=="leads"?"1060px":"",i("#work").style.width="100%",i("#work").style.marginInline=a&&l.route.tab!=="leads"?"auto":"",i("#work").hidden=!o,i("#root").hidden=o,t&&(l.targetMark=l.route.target||"",l.expanded=l.targetMark.startsWith("p-")?Number(l.targetMark.slice(2)):-1),Ne(),o?(U(),K()):_(),t){let s=o?i("#work"):i("#root");s.classList.remove("is-entering","tabpan"),s.offsetWidth,s.classList.add(o?"is-entering":"tabpan"),requestAnimationFrame(()=>{e?(window.scrollTo(0,e.y),i("#queue").scrollTop=e.q,e.focus&&document.querySelector(`[data-focus="${CSS.escape(e.focus)}"]`)?.focus({preventScroll:!0})):(window.scrollTo(0,0),a&&l.targetMark?le(l.targetMark):a&&i("#work .back")?.focus({preventScroll:!0}))})}}function Je(){let e=se();l.route.tab==="leads"||l.route.company!==null?(U(),K()):_(),window.scrollTo(0,e.y),i("#queue").scrollTop=e.q}document.addEventListener("click",e=>{let t=e.target.closest("[data-act]");if(!t)return;let{act:a,tab:o,c:s,target:n,n:d,value:x}=t.dataset;if(!r.loaded&&!["tab","back","cancel"].includes(a)){B("Waiting for the workspace to load.");return}if(r.saving&&!["tab","back","cancel","company","person","jump","scope","clearDate"].includes(a)){B("Saving the previous change.");return}if(a==="tab")(o!==l.route.tab||l.route.company!==null)&&ve({tab:o,company:null},ye[o]||null);else if(a==="company")De(Number(s),n);else if(a==="back")Me();else if(a==="person")l.expanded=l.expanded===Number(d)?-1:Number(d),K(),i(`.person-toggle[data-n="${d}"]`)?.focus({preventScroll:!0});else if(a==="jump")l.targetMark=n,K(),le(n);else if(a==="moreLeads")y.leads.shown+=60,U();else if(a==="scope")y.tasks.scope=x,y.tasks.date="",_(),i(`.segment[data-value="${x}"]`)?.focus({preventScroll:!0});else if(a==="clearDate")y.tasks.date="",_(),i("#pickdate").focus({preventScroll:!0});else if(a==="check"){let g=r.data[Number(s)].tasks.find(f=>f.id===t.dataset.id);g.done=!g.done,$(g.done?"Task completed":"Task reopened",Number(s),"task-"+g.id,g.text),O(g.done?"Task completed":"Task reopened")}else a==="cancel"?N().close():Pe(a,t)});i("#search").addEventListener("input",e=>{y.leads.q=e.target.value,y.leads.shown=60,U()});document.addEventListener("change",e=>{let t=e.target.id,a=e.target.value;t==="filter"&&(y.leads.stage=a,y.leads.shown=60,U()),t==="kindFilter"&&(y.leads.type=a,y.leads.shown=60,U());let o={pickdate:["tasks","date"],owner:["tasks","owner"],"action-filter":["activity","kind"],who:["activity","who"]};if(o[t]){let[s,n]=o[t];y[s][n]=a,_(),document.getElementById(t)?.focus({preventScroll:!0})}});ke();Ee(be);Te({refresh:Je,render(){l.route.company!==null&&!r.data[l.route.company]&&(l.route={tab:"leads",company:null}),be(se())}});be();ee();})();
 </script>
   </body>
 </html>
