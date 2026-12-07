@@ -364,7 +364,12 @@ button {
   font-size: 14px;
 }
 .signal b {
+  display: block;
+  margin-bottom: 4px;
   color: var(--acc);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.35;
 }
 .person,
 .entry {
@@ -1655,6 +1660,140 @@ a {
   user-select: text;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
+}
+
+/* Shared spacing and readable rows for narrow screens. */
+@media (max-width: 720px) {
+  :root {
+    --mobile-gutter: 16px;
+    --mobile-section-gap: 14px;
+  }
+
+  .queue,
+  .rootview,
+  .work {
+    padding-inline: var(--mobile-gutter);
+  }
+
+  .queue,
+  .rootview {
+    padding-top: 18px;
+  }
+
+  .work {
+    padding-top: 0;
+  }
+
+  .work .back {
+    width: calc(100% + var(--mobile-gutter) * 2);
+    margin-inline: calc(-1 * var(--mobile-gutter));
+    padding-inline: var(--mobile-gutter);
+  }
+
+  .queue h1,
+  .rootview h1,
+  .work .hero h1 {
+    font-size: 28px;
+    line-height: 1.16;
+    letter-spacing: -0.8px;
+  }
+
+  .work .hero {
+    gap: 10px;
+    padding-top: var(--mobile-section-gap);
+  }
+
+  .hero a,
+  .card,
+  .record,
+  .feed-row,
+  .guide-copy,
+  .dlg-note {
+    overflow-wrap: anywhere;
+  }
+
+  .overview,
+  .pane,
+  .guide {
+    gap: var(--mobile-section-gap);
+  }
+
+  .overview {
+    margin-top: var(--mobile-section-gap);
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .card h2 {
+    margin-bottom: 8px;
+  }
+
+  .signal {
+    padding: 10px 12px;
+    margin-top: 12px;
+    line-height: 1.45;
+  }
+
+  .search,
+  .roottools {
+    margin-top: 14px;
+  }
+
+  .roottools {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .roottools select,
+  .roottools input[type='date'] {
+    width: 100%;
+    max-width: none;
+  }
+
+  .segments {
+    gap: 5px;
+    margin-bottom: 16px;
+  }
+
+  .segment {
+    line-height: 1.2;
+  }
+
+  .task.item {
+    gap: 4px;
+    padding-block: 6px;
+  }
+
+  .task.item .quick {
+    flex: 0 0 44px;
+  }
+
+  .feed-row {
+    grid-template-columns: 34px minmax(0, 1fr) 19px;
+    padding: 12px;
+  }
+
+  .feed-row .trail {
+    display: grid;
+  }
+
+  .entry {
+    padding-inline: 0;
+  }
+
+  .warning {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 350px) {
+  :root {
+    --mobile-gutter: 12px;
+  }
 }
 </style>
   </head>
