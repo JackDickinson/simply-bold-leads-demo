@@ -222,10 +222,18 @@ button {
   border-radius: 10px;
   min-height: 74px;
 }
-.lead.active {
-  background: var(--selected);
-  border-color: var(--strong-edge);
-  box-shadow: inset 3px 0 var(--acc);
+/* The desktop queue previews a selected lead; phones show an unselected list. */
+@media (min-width: 721px) {
+  .lead.active {
+    background: var(--pale);
+    border-color: var(--strong-edge);
+    box-shadow: inset 3px 0 var(--acc);
+  }
+}
+@media (max-width: 720px) {
+  .lead {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 @media (min-width: 721px) and (hover: hover) and (pointer: fine) {
   .lead:hover {
@@ -716,10 +724,6 @@ select {
 .person-toggle:hover,
 .statusselect:hover {
   background: var(--soft);
-}
-.lead.active,
-.lead.active:hover {
-  background: var(--pale);
 }
 .work {
   padding: 25px clamp(18px, 2.5vw, 36px) 35px;
@@ -1225,10 +1229,12 @@ body:has(.dialog[open]) {
 .jump {
   scroll-margin-top: 82px;
   scroll-margin-bottom: 85px;
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
   border-radius: 7px;
   background: var(--pale);
+}
+/* Programmatic jump targets aren't controls; interactive keyboard focus stays visible. */
+.jump[tabindex='-1']:focus {
+  outline: none;
 }
 .task.item {
   align-items: center;
