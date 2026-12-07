@@ -110,13 +110,6 @@ textarea {
 button {
   cursor: pointer;
 }
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: 2px;
-}
 h1,
 h2,
 h3,
@@ -1227,10 +1220,6 @@ body:has(.dialog[open]) {
   border-radius: 7px;
   background: var(--pale);
 }
-/* Programmatic jump targets aren't controls; interactive keyboard focus stays visible. */
-.jump[tabindex='-1']:focus {
-  outline: none;
-}
 .task.item {
   align-items: center;
   justify-content: space-between;
@@ -1535,10 +1524,6 @@ button:disabled {
   font-weight: 750;
   border-radius: inherit;
 }
-.guide-section summary:focus-visible {
-  outline: 3px solid var(--ring);
-  outline-offset: 2px;
-}
 .guide-copy {
   padding: 0 14px 14px;
   color: var(--mut);
@@ -1645,15 +1630,19 @@ a {
   white-space: nowrap;
 }
 
-@media (max-width: 720px), (hover: none) and (pointer: coarse) {
-  :is(button, a, summary) {
-    -webkit-tap-highlight-color: transparent;
-  }
+/* Remove native tap flashes and focus outlines throughout the dashboard. */
+:root {
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--acc);
+  caret-color: var(--acc);
+}
+:focus {
+  outline: none !important;
+}
 
-  /* Safari can carry the form's focus ring back to a tapped dialog opener. */
-  :root[data-input-mode='pointer'] :is(button, a, summary):focus {
-    outline: none;
-  }
+/* Keyboard users still get a single brand-colour line, never an outline. */
+:root[data-input-mode='keyboard'] :is(button, input, select, textarea, a, summary):focus-visible {
+  box-shadow: inset 0 -3px currentColor;
 }
 </style>
   </head>
